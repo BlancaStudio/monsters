@@ -6,7 +6,7 @@
    - XAMPP: utiliza los valores locales por defecto
 ===================================================== */
 
-$$host = getenv('MYSQLHOST') ?: 'localhost';
+$host = getenv('MYSQLHOST') ?: 'localhost';
 $puerto = getenv('MYSQLPORT') ?: '3306';
 $baseDeDatos = getenv('MYSQLDATABASE') ?: 'homeopatia_aida';
 $usuario = getenv('MYSQLUSER') ?: 'root';
