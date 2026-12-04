@@ -1,0 +1,323 @@
+/* =========================================================
+   RESUMEN
+========================================================= */
+
+.resumen-exportaciones {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+.resumen-exportaciones article {
+    padding:
+        21px
+        23px;
+
+    background:
+        rgba(250, 244, 222, 0.93);
+
+    border:
+        1px solid
+        rgba(33, 112, 111, 0.24);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 20px
+        rgba(65, 92, 84, 0.07);
+}
+
+.resumen-exportaciones span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #73918d;
+
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.resumen-exportaciones strong {
+    color: #176d72;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 31px;
+    font-weight: normal;
+}
+
+
+/* =========================================================
+   TARJETAS
+========================================================= */
+
+.rejilla-exportaciones {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+
+    margin-bottom: 24px;
+}
+
+.tarjeta-exportacion {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 20px;
+
+    padding:
+        27px;
+
+    background:
+        rgba(255, 252, 240, 0.93);
+
+    border:
+        1px solid
+        rgba(33, 112, 111, 0.25);
+
+    border-radius: 21px;
+
+    box-shadow:
+        0 10px 25px
+        rgba(65, 92, 84, 0.08);
+}
+
+.icono-exportacion {
+    width: 58px;
+    height: 58px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #fff8df;
+
+    background:
+        linear-gradient(
+            180deg,
+            #319897,
+            #176d72
+        );
+
+    border:
+        2px solid
+        #d3b66f;
+
+    border-radius: 16px;
+
+    font-size: 27px;
+    font-weight: bold;
+
+    box-shadow:
+        0 5px 12px
+        rgba(23, 109, 114, 0.18);
+}
+
+.contenido-exportacion {
+    width: 100%;
+}
+
+.tipo-exportacion {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #a98246;
+
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contenido-exportacion h2 {
+    margin-bottom: 10px;
+
+    color: #176d72;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 24px;
+    font-weight: normal;
+}
+
+.contenido-exportacion p {
+    margin-bottom: 18px;
+
+    color: #607f7b;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.detalle-exportacion {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-bottom: 20px;
+}
+
+.detalle-exportacion span {
+    padding:
+        7px
+        11px;
+
+    color: #507a76;
+
+    background:
+        rgba(220, 239, 233, 0.65);
+
+    border:
+        1px solid
+        rgba(33, 112, 111, 0.16);
+
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.boton-exportar {
+    min-height: 46px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding:
+        0
+        18px;
+
+    color: #fff8df;
+
+    background:
+        linear-gradient(
+            180deg,
+            #319897,
+            #176d72
+        );
+
+    border:
+        1px solid
+        #d3b66f;
+
+    border-radius: 11px;
+
+    box-shadow:
+        0 4px 0
+        #0d555a;
+
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease;
+}
+
+.boton-exportar:hover {
+    transform:
+        translateY(-2px);
+
+    filter:
+        brightness(1.05);
+}
+
+.boton-exportar:active {
+    transform:
+        translateY(2px);
+
+    box-shadow:
+        0 2px 0
+        #0d555a;
+}
+
+
+/* =========================================================
+   AVISO
+========================================================= */
+
+.aviso-exportaciones {
+    padding:
+        20px
+        23px;
+
+    color: #765f34;
+
+    background:
+        rgba(250, 237, 198, 0.72);
+
+    border:
+        1px solid
+        rgba(169, 130, 70, 0.27);
+
+    border-radius: 17px;
+}
+
+.aviso-exportaciones strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #8a692f;
+
+    font-size: 13px;
+}
+
+.aviso-exportaciones p {
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .rejilla-exportaciones {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .resumen-exportaciones {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-exportacion {
+        flex-direction: column;
+    }
+
+    .boton-exportar {
+        width: 100%;
+    }
+
+}

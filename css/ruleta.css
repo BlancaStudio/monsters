@@ -1,0 +1,1506 @@
+/* =====================================================
+   REINICIO GENERAL
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    background:#f3ead1;
+    color:#075b60;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+:root{
+    --turquesa:#075b60;
+    --turquesa-oscuro:#03494d;
+    --turquesa-claro:rgba(7,91,96,.42);
+
+    --beige:#fff7df;
+    --beige-panel:rgba(255,247,223,.84);
+    --beige-tarjeta:rgba(255,247,225,.90);
+
+    --dorado:#c4a66b;
+
+    --sombra-suave:rgba(75,56,24,.12);
+    --sombra-media:rgba(75,56,24,.18);
+}
+
+
+/* =====================================================
+   PANTALLA COMPLETA
+===================================================== */
+
+.pagina-ruleta{
+    position:fixed;
+    inset:0;
+
+    width:100vw;
+    height:100vh;
+
+    overflow:hidden;
+
+    background:#f3ead1;
+}
+
+
+/* =====================================================
+   FONDO
+===================================================== */
+
+.fondo-ruleta{
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    display:block;
+    object-fit:fill;
+
+    pointer-events:none;
+    user-select:none;
+
+    z-index:0;
+}
+
+
+/* =====================================================
+   LETRERO SUPERIOR
+===================================================== */
+
+.letrero-turno{
+    position:absolute;
+
+    top:4.5%;
+    left:50%;
+
+    width:35%;
+    height:auto;
+
+    transform:translateX(-50%);
+
+    display:block;
+
+    pointer-events:none;
+    user-select:none;
+
+    z-index:10;
+}
+
+
+/* =====================================================
+   BOTÓN DE INSTRUCCIONES
+===================================================== */
+
+.enlace-instrucciones{
+    position:absolute;
+
+    top:5%;
+    right:4%;
+
+    width:14%;
+
+    display:block;
+
+    z-index:100;
+
+    transition:
+        transform .2s ease,
+        filter .2s ease;
+}
+
+.enlace-instrucciones img{
+    display:block;
+
+    width:100%;
+    height:auto;
+
+    pointer-events:none;
+    user-select:none;
+}
+
+.enlace-instrucciones:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.04);
+}
+
+.enlace-instrucciones:active{
+    transform:translateY(1px);
+}
+
+.enlace-instrucciones:focus-visible{
+    outline:3px solid rgba(7,91,96,.45);
+    outline-offset:5px;
+
+    border-radius:999px;
+}
+
+
+/* =====================================================
+   RULETA
+===================================================== */
+
+.zona-ruleta{
+    position:absolute;
+
+    top:25%;
+    left:.5%;
+
+    width:40vw;
+    max-width:620px;
+
+    aspect-ratio:1 / 1;
+
+    z-index:70;
+}
+
+.contenedor-ruleta{
+    position:relative;
+
+    width:100%;
+    height:100%;
+}
+
+
+/* =====================================================
+   IMAGEN DE LA RULETA
+===================================================== */
+
+.imagen-ruleta{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    width:100%;
+    height:100%;
+
+    display:block;
+    object-fit:contain;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+
+    transform-origin:center center;
+
+    opacity:1;
+    filter:none;
+
+    pointer-events:none;
+    user-select:none;
+
+    transition:
+        opacity .08s ease,
+        filter .08s ease,
+        transform .08s ease;
+
+    will-change:
+        opacity,
+        filter,
+        transform;
+}
+
+
+/* =====================================================
+   CAMBIO ENTRE RULETAS
+===================================================== */
+
+.imagen-ruleta.cambiando{
+    opacity:.08;
+
+    filter:
+        blur(1.5px)
+        brightness(1.12);
+
+    transform:
+        translate(-50%, -50%)
+        scale(.98);
+}
+
+
+/* =====================================================
+   RULETA DEFINITIVA
+===================================================== */
+
+.imagen-ruleta.seleccionada{
+    animation:
+        confirmarSeleccion
+        .45s
+        ease;
+}
+
+@keyframes confirmarSeleccion{
+
+    0%{
+        transform:
+            translate(-50%, -50%)
+            scale(.96);
+
+        filter:brightness(1);
+    }
+
+    55%{
+        transform:
+            translate(-50%, -50%)
+            scale(1.04);
+
+        filter:brightness(1.1);
+    }
+
+    100%{
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+
+        filter:brightness(1);
+    }
+}
+
+
+/* =====================================================
+   BOTÓN INVISIBLE SOBRE TIRAR
+===================================================== */
+
+.boton-tirar{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    width:24%;
+    height:24%;
+
+    transform:translate(-50%, -50%);
+
+    margin:0;
+    padding:0;
+
+    border:0;
+    border-radius:50%;
+
+    background:transparent;
+
+    appearance:none;
+    -webkit-appearance:none;
+
+    cursor:pointer;
+
+    z-index:100;
+
+    transition:
+        background .18s ease,
+        transform .18s ease;
+}
+
+.boton-tirar:hover{
+    background:rgba(255,255,255,.09);
+}
+
+.boton-tirar:active{
+    transform:
+        translate(-50%, -50%)
+        scale(.96);
+}
+
+.boton-tirar:focus{
+    outline:none;
+}
+
+.boton-tirar:focus-visible{
+    outline:3px solid rgba(7,91,96,.45);
+    outline-offset:4px;
+}
+
+.boton-tirar:disabled{
+    cursor:default;
+    pointer-events:none;
+}
+
+
+/* =====================================================
+   PANEL PRINCIPAL
+===================================================== */
+
+.panel-juego{
+    position:absolute;
+
+    top:21%;
+    left:51%;
+
+    width:47%;
+    height:61%;
+
+    transform:translateX(-50%);
+
+    z-index:20;
+}
+
+
+/* =====================================================
+   BANDA DE LA CATEGORÍA
+===================================================== */
+
+.banda-categoria{
+    position:absolute;
+
+    top:-7%;
+    left:50%;
+
+    width:50%;
+    height:13%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:8px 24px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(244,220,164,.95),
+            rgba(255,242,205,.98),
+            rgba(244,220,164,.95)
+        );
+
+    border:2px solid var(--turquesa);
+    border-radius:2px;
+
+    box-shadow:
+        0 7px 14px
+        var(--sombra-suave);
+
+    z-index:30;
+}
+
+
+/* =====================================================
+   EXTREMOS DE LA BANDA
+===================================================== */
+
+.banda-categoria::before,
+.banda-categoria::after{
+    content:"";
+
+    position:absolute;
+
+    top:12%;
+
+    width:18%;
+    height:76%;
+
+    background:rgba(247,225,174,.96);
+
+    border:2px solid var(--turquesa);
+
+    z-index:-1;
+}
+
+.banda-categoria::before{
+    right:94%;
+
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            82% 50%,
+            100% 100%,
+            0 100%,
+            18% 50%
+        );
+}
+
+.banda-categoria::after{
+    left:94%;
+
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            82% 50%,
+            100% 100%,
+            0 100%,
+            18% 50%
+        );
+}
+
+
+/* =====================================================
+   NOMBRE DE LA CATEGORÍA
+===================================================== */
+
+.nombre-rubro{
+    width:100%;
+
+    color:var(--turquesa);
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(23px, 1.75vw, 32px);
+
+    font-weight:700;
+
+    line-height:1.08;
+    letter-spacing:.4px;
+
+    text-align:center;
+
+    white-space:normal;
+    word-break:normal;
+    overflow-wrap:normal;
+    hyphens:none;
+}
+
+
+/* =====================================================
+   BLOQUE DE PREGUNTA
+===================================================== */
+
+.bloque-pregunta{
+    position:absolute;
+
+    top:0;
+    left:4%;
+
+    width:92%;
+    height:51%;
+
+    padding:
+        8%
+        5%
+        4%;
+
+    background:
+        var(--beige-panel);
+
+    border:
+        2px solid
+        var(--turquesa);
+
+    border-radius:
+        24px
+        24px
+        0
+        0;
+
+    box-shadow:
+        0 6px 16px
+        rgba(71,54,22,.08);
+}
+
+
+/* =====================================================
+   TÍTULO PREGUNTA
+===================================================== */
+
+.titulo-pregunta{
+    width:100%;
+
+    display:grid;
+
+    grid-template-columns:
+        minmax(20px, 1fr)
+        auto
+        minmax(20px, 1fr);
+
+    align-items:center;
+
+    gap:16px;
+
+    color:var(--turquesa);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size:
+        clamp(15px, 1.25vw, 23px);
+
+    font-weight:normal;
+
+    letter-spacing:2px;
+    text-align:center;
+}
+
+.titulo-pregunta span{
+    height:1px;
+
+    background:
+        var(--turquesa);
+}
+
+.titulo-pregunta strong{
+    font-weight:500;
+}
+
+
+/* =====================================================
+   ZONA DE LA PREGUNTA
+===================================================== */
+
+.zona-pregunta{
+    width:100%;
+    height:67%;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:10px 26px;
+}
+
+.texto-pregunta{
+    width:100%;
+
+    margin:0;
+    padding:0;
+
+    color:var(--turquesa);
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(23px, 1.65vw, 31px);
+
+    font-weight:normal;
+
+    line-height:1.3;
+
+    text-align:center;
+
+    white-space:normal;
+    word-break:normal;
+    overflow-wrap:normal;
+    hyphens:none;
+}
+
+
+/* =====================================================
+   ADORNO INFERIOR DE LA PREGUNTA
+===================================================== */
+
+.adorno-pregunta{
+    width:100%;
+
+    display:grid;
+
+    grid-template-columns:
+        minmax(20px, 1fr)
+        auto
+        minmax(20px, 1fr);
+
+    align-items:center;
+
+    gap:14px;
+
+    color:var(--turquesa);
+}
+
+.adorno-pregunta span{
+    height:1px;
+
+    background:
+        var(--turquesa);
+}
+
+.adorno-pregunta b{
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:28px;
+    font-weight:normal;
+}
+
+
+/* =====================================================
+   FORMULARIO DE RESPUESTAS
+===================================================== */
+
+.formulario-respuestas{
+    position:absolute;
+
+    top:49%;
+    left:0;
+
+    width:100%;
+    height:51%;
+
+    pointer-events:none;
+}
+
+
+/* =====================================================
+   REJILLA DE RESPUESTAS
+===================================================== */
+
+.rejilla-respuestas{
+    width:100%;
+    height:100%;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap:6px;
+
+    pointer-events:none;
+}
+
+
+/* =====================================================
+   TARJETAS
+===================================================== */
+
+.tarjeta-respuesta{
+    position:relative;
+
+    width:100%;
+    height:100%;
+
+    min-width:0;
+
+    overflow:hidden;
+
+    background:
+        var(--beige-tarjeta);
+
+    border:
+        2px solid
+        var(--turquesa);
+
+    border-radius:18px;
+
+    box-shadow:
+        0 5px 12px
+        rgba(67,51,21,.08);
+
+    cursor:pointer;
+    pointer-events:auto;
+
+    transition:
+        opacity .38s ease,
+        transform .38s ease,
+        background-color .22s ease,
+        border-color .22s ease,
+        box-shadow .22s ease;
+}
+
+
+/* =====================================================
+   OPCIÓN COMPLETA
+===================================================== */
+
+.opcion-respuesta{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+
+    cursor:pointer;
+    pointer-events:auto;
+}
+
+
+/* =====================================================
+   NÚMERO DE RESPUESTA
+===================================================== */
+
+.numero-respuesta{
+    flex:0 0 auto;
+
+    width:56px;
+    height:56px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    margin-top:14px;
+
+    color:var(--turquesa);
+
+    background:
+        rgba(223,204,158,.76);
+
+    border:
+        1px solid
+        rgba(7,91,96,.6);
+
+    border-radius:50%;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(28px, 2vw, 38px);
+
+    line-height:1;
+
+    pointer-events:none;
+}
+
+
+/* =====================================================
+   CONTENEDOR DEL TEXTO
+===================================================== */
+
+.contenido-respuesta{
+    flex:1;
+
+    width:100%;
+    min-height:0;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:
+        2px
+        clamp(10px, .85vw, 17px)
+        14px;
+
+    overflow:hidden;
+
+    pointer-events:none;
+}
+
+
+/* =====================================================
+   TEXTO DE RESPUESTA
+===================================================== */
+
+.texto-respuesta{
+    display:block;
+
+    width:100%;
+
+    margin:0;
+    padding:0;
+
+    color:var(--turquesa);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size:
+        clamp(16px, 1.08vw, 20px);
+
+    font-weight:500;
+
+    line-height:1.34;
+
+    text-align:center;
+
+    white-space:normal;
+    word-break:normal;
+    overflow-wrap:normal;
+    hyphens:none;
+
+    pointer-events:none;
+}
+
+
+/* =====================================================
+   CHECKBOX INVISIBLE
+===================================================== */
+
+.checkbox-respuesta{
+    position:absolute;
+
+    width:1px;
+    height:1px;
+
+    opacity:0;
+
+    pointer-events:none;
+}
+
+
+/* =====================================================
+   HOVER DE RESPUESTA
+===================================================== */
+
+.tarjeta-respuesta:hover:not(.bloqueada):not(.seleccionada){
+    background:
+        rgba(138,198,194,.15);
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 8px 16px
+        rgba(61,55,30,.12);
+}
+
+
+/* =====================================================
+   TARJETA SELECCIONADA
+===================================================== */
+
+.tarjeta-respuesta.seleccionada{
+    background:
+        rgba(105,190,184,.28);
+
+    border-color:
+        var(--turquesa);
+
+    box-shadow:
+        inset 0 0 0 3px
+        rgba(7,91,96,.5),
+
+        0 10px 20px
+        rgba(40,70,62,.18);
+
+    transform:
+        translateY(-5px)
+        scale(1.015);
+
+    animation:
+        seleccionarRespuesta
+        .28s
+        ease;
+}
+
+@keyframes seleccionarRespuesta{
+
+    0%{
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+    55%{
+        transform:
+            translateY(-7px)
+            scale(1.025);
+    }
+
+    100%{
+        transform:
+            translateY(-5px)
+            scale(1.015);
+    }
+}
+
+
+/* =====================================================
+   TARJETA BLOQUEADA
+===================================================== */
+
+.tarjeta-respuesta.bloqueada:not(.seleccionada){
+    opacity:.67;
+    cursor:default;
+}
+
+
+/* =====================================================
+   BOTÓN CONTINUAR
+===================================================== */
+
+.boton-continuar{
+    position:absolute;
+
+    left:50%;
+    bottom:-22%;
+
+    min-width:210px;
+
+    transform:
+        translateX(-50%);
+
+    padding:
+        12px
+        34px;
+
+    color:#ffffff;
+
+    background:
+        var(--turquesa);
+
+    border:
+        2px solid
+        var(--dorado);
+
+    border-radius:999px;
+
+    box-shadow:
+        0 7px 16px
+        rgba(35,45,35,.20);
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:17px;
+    font-weight:600;
+
+    letter-spacing:1.2px;
+
+    cursor:pointer;
+    pointer-events:auto;
+
+    z-index:100;
+
+    transition:
+        opacity .28s ease,
+        visibility .28s ease,
+        transform .22s ease,
+        filter .22s ease,
+        box-shadow .22s ease;
+}
+
+.boton-continuar:not(:disabled){
+    animation:
+        aparecerContinuar
+        .35s
+        ease;
+}
+
+@keyframes aparecerContinuar{
+
+    0%{
+        opacity:0;
+
+        transform:
+            translateX(-50%)
+            translateY(10px)
+            scale(.94);
+    }
+
+    100%{
+        opacity:1;
+
+        transform:
+            translateX(-50%)
+            translateY(0)
+            scale(1);
+    }
+}
+
+.boton-continuar:hover:not(:disabled){
+    transform:
+        translateX(-50%)
+        translateY(-3px)
+        scale(1.025);
+
+    filter:brightness(1.1);
+
+    box-shadow:
+        0 10px 20px
+        rgba(35,45,35,.24);
+}
+
+.boton-continuar:active:not(:disabled){
+    transform:
+        translateX(-50%)
+        translateY(0)
+        scale(.98);
+}
+
+.boton-continuar:disabled{
+    opacity:0;
+    visibility:hidden;
+
+    transform:
+        translateX(-50%)
+        translateY(10px)
+        scale(.94);
+
+    cursor:default;
+    pointer-events:none;
+}
+
+
+/* =====================================================
+   CUADRO DEL TURNO
+===================================================== */
+
+.cuadro-turno{
+    position:absolute;
+
+    right:7%;
+    bottom:13%;
+
+    width:12%;
+    min-height:130px;
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:13px;
+
+    padding:
+        18px
+        16px
+        12px;
+
+    background:
+        rgba(255,247,225,.90);
+
+    border:
+        1.5px solid
+        rgba(7,91,96,.48);
+
+    border-radius:20px;
+
+    box-shadow:
+        0 6px 14px
+        rgba(65,48,17,.10);
+
+    color:var(--turquesa);
+
+    z-index:30;
+}
+
+.titulo-turno{
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size:
+        clamp(17px, 1.35vw, 24px);
+
+    letter-spacing:2px;
+}
+
+.numero-turno{
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(22px, 1.7vw, 31px);
+
+    letter-spacing:3px;
+}
+
+.adorno-turno{
+    width:88%;
+
+    display:grid;
+
+    grid-template-columns:
+        minmax(10px, 1fr)
+        auto
+        minmax(10px, 1fr);
+
+    align-items:center;
+
+    gap:8px;
+}
+
+.adorno-turno span{
+    height:1px;
+
+    background:
+        var(--turquesa);
+}
+
+.adorno-turno b{
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:22px;
+    font-weight:normal;
+}
+
+
+/* =====================================================
+   INSTRUCCIÓN INFERIOR
+===================================================== */
+
+.instruccion-respuestas{
+    position:absolute;
+
+    left:51%;
+    bottom:2.5%;
+
+    width:30%;
+    min-height:82px;
+
+    transform:
+        translateX(-50%);
+
+    display:grid;
+
+    grid-template-columns:
+        72px
+        minmax(0, 1fr);
+
+    align-items:center;
+
+    padding:
+        10px
+        20px;
+
+    background:
+        rgba(255,247,225,.90);
+
+    border:
+        1.5px solid
+        rgba(158,125,65,.55);
+
+    border-radius:20px;
+
+    box-shadow:
+        0 5px 13px
+        rgba(70,51,19,.09);
+
+    color:var(--turquesa);
+
+    z-index:25;
+}
+
+.icono-instruccion{
+    width:54px;
+    height:54px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border:
+        1.5px solid
+        var(--turquesa);
+
+    border-radius:50%;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:30px;
+}
+
+.texto-instruccion{
+    min-width:0;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+
+    gap:5px;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+.texto-instruccion strong{
+    font-size:
+        clamp(15px, 1.08vw, 20px);
+}
+
+.texto-instruccion span{
+    font-size:
+        clamp(13px, .9vw, 17px);
+}
+
+
+/* =====================================================
+   AVISO DE RESPUESTAS
+===================================================== */
+
+.aviso-respuestas{
+    position:absolute;
+
+    left:51%;
+    bottom:1%;
+
+    width:32%;
+
+    transform:
+        translateX(-50%);
+
+    color:var(--turquesa);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size:13px;
+    line-height:1.2;
+
+    text-align:center;
+
+    pointer-events:none;
+
+    z-index:130;
+}
+
+
+/* =====================================================
+   MENSAJE DURANTE LA ELECCIÓN
+===================================================== */
+
+.mensaje-girando{
+    position:absolute;
+
+    top:67%;
+    left:19%;
+
+    transform:
+        translateX(-50%)
+        translateY(8px);
+
+    padding:
+        9px
+        22px;
+
+    color:var(--turquesa);
+
+    background:
+        rgba(255,248,228,.97);
+
+    border:
+        1px solid
+        rgba(160,128,69,.55);
+
+    border-radius:16px;
+
+    box-shadow:
+        0 6px 14px
+        rgba(48,38,18,.14);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size:15px;
+
+    opacity:0;
+    visibility:hidden;
+
+    pointer-events:none;
+
+    transition:
+        opacity .25s ease,
+        visibility .25s ease,
+        transform .25s ease;
+
+    z-index:150;
+}
+
+.mensaje-girando.visible{
+    opacity:1;
+    visibility:visible;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+}
+
+
+/* =====================================================
+   MENSAJE DE ERROR
+===================================================== */
+
+.error-pregunta{
+    position:absolute;
+
+    left:51%;
+    bottom:10.5%;
+
+    width:36%;
+
+    transform:
+        translateX(-50%);
+
+    color:#943434;
+
+    background:
+        rgba(255,247,225,.90);
+
+    border-radius:10px;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size:14px;
+    line-height:1.35;
+
+    text-align:center;
+
+    pointer-events:none;
+
+    z-index:140;
+}
+
+
+/* =====================================================
+   ANIMACIONES EN CASCADA
+
+   JS añade primero .entrada-pendiente
+   y después .entrada-visible.
+===================================================== */
+
+.nombre-rubro.entrada-pendiente,
+.texto-pregunta.entrada-pendiente{
+    opacity:0;
+
+    transform:
+        translateY(14px)
+        scale(.98);
+}
+
+.nombre-rubro.entrada-visible,
+.texto-pregunta.entrada-visible{
+    opacity:1;
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+.nombre-rubro,
+.texto-pregunta{
+    transition:
+        opacity .40s ease,
+        transform .40s ease;
+}
+
+
+/* Tarjetas ocultas antes de aparecer */
+
+.tarjeta-respuesta.entrada-pendiente{
+    opacity:0;
+
+    transform:
+        translateY(18px)
+        scale(.97);
+
+    pointer-events:none;
+}
+
+
+/* Tarjetas visibles */
+
+.tarjeta-respuesta.entrada-visible{
+    opacity:1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    pointer-events:auto;
+}
+
+
+/* =====================================================
+   PANTALLAS CON MENOS ALTURA
+===================================================== */
+
+@media (max-height:780px){
+
+    .panel-juego{
+        top:20%;
+        height:63%;
+    }
+
+    .zona-ruleta{
+        top:23%;
+        width:38vw;
+    }
+
+    .nombre-rubro{
+        font-size:
+            clamp(20px, 1.55vw, 28px);
+    }
+
+    .texto-pregunta{
+        font-size:
+            clamp(20px, 1.4vw, 27px);
+    }
+
+    .numero-respuesta{
+        width:48px;
+        height:48px;
+
+        margin-top:10px;
+
+        font-size:29px;
+    }
+
+    .contenido-respuesta{
+        padding:
+            2px
+            8px
+            10px;
+    }
+
+    .texto-respuesta{
+        font-size:
+            clamp(14px, .95vw, 17px);
+
+        line-height:1.28;
+    }
+
+    .cuadro-turno{
+        bottom:12%;
+        min-height:112px;
+    }
+
+    .instruccion-respuestas{
+        min-height:68px;
+    }
+}

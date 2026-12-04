@@ -1,0 +1,273 @@
+/* ==============================
+   CONFIGURACIÓN GENERAL
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+}
+
+
+/* ==============================
+   PANTALLA COMPLETA
+============================== */
+
+.pantalla-inicio {
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+}
+
+
+/* Fondo como imagen real */
+
+.fondo-inicio {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 0;
+}
+
+
+/* ==============================
+   COMPOSICIÓN CENTRAL
+============================== */
+
+.interfaz-inicio {
+    position: absolute;
+    z-index: 1;
+
+    top: 4vh;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(900px, 65vw);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* ==============================
+   LETRERO Y LOGO
+============================== */
+
+.zona-titulo {
+    position: relative;
+
+    width: min(810px, 58vw);
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.letrero-homeopatia {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+.logo-hoja {
+    position: absolute;
+
+    width: clamp(70px, 5.8vw, 105px);
+    height: auto;
+
+    top: 2%;
+    right: -11%;
+}
+
+
+/* ==============================
+   BOTONES
+============================== */
+
+.boton {
+    display: block;
+
+    line-height: 0;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease;
+}
+
+.boton img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+.boton-jugar {
+    width: min(510px, 35vw);
+
+    margin-top: 3vh;
+}
+
+.botones-secundarios {
+    width: min(690px, 48vw);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: clamp(20px, 2vw, 32px);
+
+    margin-top: 2.5vh;
+}
+
+.boton-instrucciones,
+.boton-sobre {
+    flex: 1;
+}
+
+.boton-opciones {
+    width: clamp(90px, 7vw, 120px);
+
+    margin-top: 2.5vh;
+}
+
+
+/* ==============================
+   EFECTOS
+============================== */
+
+.boton:hover {
+    transform: translateY(-3px) scale(1.025);
+    filter: brightness(1.05);
+}
+
+.boton:active {
+    transform: scale(0.98);
+}
+
+
+/* ==============================
+   PANTALLAS DE POCA ALTURA
+============================== */
+
+@media (max-height: 850px) {
+
+    .interfaz-inicio {
+        top: 2vh;
+        width: min(820px, 62vw);
+    }
+
+    .zona-titulo {
+        width: min(670px, 49vw);
+    }
+
+    .logo-hoja {
+        width: clamp(62px, 4.8vw, 82px);
+        right: -10%;
+    }
+
+    .boton-jugar {
+        width: min(440px, 31vw);
+        margin-top: 1.5vh;
+    }
+
+    .botones-secundarios {
+        width: min(600px, 43vw);
+        margin-top: 1.5vh;
+    }
+
+    .boton-opciones {
+        width: 90px;
+        margin-top: 1.5vh;
+    }
+}
+
+
+/* ==============================
+   TABLET Y MÓVIL
+============================== */
+
+@media (max-width: 800px) {
+
+    body {
+        overflow-y: auto;
+    }
+
+    .pantalla-inicio {
+        min-height: 100svh;
+        height: auto;
+    }
+
+    .fondo-inicio {
+        position: fixed;
+    }
+
+    .interfaz-inicio {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        transform: none;
+
+        width: 100%;
+        min-height: 100svh;
+
+        padding: 25px 15px;
+    }
+
+    .zona-titulo {
+        width: 90vw;
+    }
+
+    .logo-hoja {
+        width: 12vw;
+        right: 0;
+    }
+
+    .boton-jugar {
+        width: 72vw;
+        margin-top: 20px;
+    }
+
+    .botones-secundarios {
+        width: 74vw;
+
+        flex-direction: column;
+
+        gap: 12px;
+        margin-top: 15px;
+    }
+
+    .boton-instrucciones,
+    .boton-sobre {
+        width: 100%;
+    }
+
+    .boton-opciones {
+        width: 20vw;
+        margin-top: 15px;
+    }
+}
