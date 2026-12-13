@@ -285,7 +285,7 @@ body{
 .boton-tirar{
     position:absolute;
 
-    top:50%;
+    top: calc(50% - 20%);
     left:50%;
 
     width:24%;
