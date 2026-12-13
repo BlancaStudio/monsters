@@ -1,2 +1,2 @@
 <?php
-require __DIR__ . '/politica-privacidad';
+require __DIR__ . '/politica-privacidad.php';
