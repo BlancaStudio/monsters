@@ -21,13 +21,9 @@
 
 <body>
 
-    <main class="pantalla-inicio">
+    <main class="pantalla-inicio" style="background: #fff;">
 
-        <img
-            class="fondo-inicio"
-            src="assets/imagenes/inicio/fondo-inicio.png"
-            alt=""
-        >
+        
 
         <section class="interfaz-inicio">
 
@@ -35,8 +31,8 @@
 
                 <img
                     class="letrero-homeopatia"
-                    src="assets/imagenes/inicio/letrero-homeopatia.png"
-                    alt="Juego de la Homeopatía"
+                    src="assets/imagenes/inicio/letrero-oca-ockham.png"
+                    alt="Oca Ockham"
                 >
 
                 <img
