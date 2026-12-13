@@ -17,9 +17,41 @@
         href="css/index.css?v=30"
     >
 
+    <style>
+.boton-volver {
+    position: fixed;
+    z-index: 1000;
+    top: 28px;
+    left: 5%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 19px;
+    color: #075b60;
+    background: rgba(255, 255, 255, .68);
+    border: 1px solid rgba(7, 91, 96, .30);
+    border-radius: 999px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.boton-volver:hover {
+    transform: translateX(-4px);
+    background: rgba(255, 255, 255, .96);
+}
+</style>
+
 </head>
 
 <body>
+
+<a class="boton-volver" href="index.php">
+   ← VOLVER
+</a>
 
     <main class="pantalla-inicio" style="background: #fff;">
 
@@ -35,17 +67,13 @@
                     alt="Oca Ockham"
                 >
 
-                <img
-                    class="logo-hoja"
-                    src="assets/imagenes/inicio/logo-hojaazul.png"
-                    alt="Logotipo"
-                >
+               
 
             </div>
 
             <a
                 class="boton boton-jugar"
-                href="ruleta.php"
+                href="consentimiento.php"
             >
                 <img
                     src="assets/imagenes/inicio/boton-jugar-nuevo.png"

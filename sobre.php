@@ -34,7 +34,7 @@ session_start();
     ====================================================== -->
 
     <a
-        href="index.php"
+        href="comenzar.php"
         class="boton-menu"
         aria-label="Volver al menú principal"
     >

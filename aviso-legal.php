@@ -243,7 +243,7 @@ $fechaActualizacion = '29 de julio de 2026';
 
             <a
                 class="boton-legal"
-                href="consentimiento.php"
+                href="politica-privacidad.php"
             >
                 VOLVER
             </a>

@@ -27,7 +27,7 @@
     >
 
     <a
-        href="index.php"
+        href="comenzar.php"
         class="boton-menu"
     >
 

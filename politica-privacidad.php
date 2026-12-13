@@ -38,13 +38,11 @@ $fechaActualizacion = '29 de julio de 2026';
 
         <header class="cabecera-legal">
 
-            <p class="etiqueta-legal">
-                INFORMACIÓN LEGAL
-            </p>
 
             <h1>
-                Política de Privacidad
+                OCA OCKHAM
             </h1>
+
 
             <div
                 class="separador-legal"
@@ -73,6 +71,9 @@ $fechaActualizacion = '29 de julio de 2026';
 
         </header>
 
+        <h2 style="text-align: left; font-family: Georgia, 'Times New Roman', serif; font-size: 1.8rem; font-weight: 700; letter-spacing: normal;">
+            Política de Privacidad
+        </h2>
 
         <div class="contenido-legal">
 
@@ -91,7 +92,7 @@ $fechaActualizacion = '29 de julio de 2026';
                 <p class="aviso-pendiente">
 
                     <strong>Responsable:</strong>
-                    Aida Fernández Salvans (Academicabs)
+                    [NOMBRE Y APELLIDOS]
 
                     <br>
 
@@ -101,7 +102,7 @@ $fechaActualizacion = '29 de julio de 2026';
                     <br>
 
                     <strong>Domicilio profesional:</strong>
-                    Calle Santiago el Verde 11, 4E, Madrid
+                    [DIRECCIÓN]
 
                     <br>
 
@@ -314,12 +315,14 @@ $fechaActualizacion = '29 de julio de 2026';
             aria-label="Navegación legal"
         >
 
+        <div class="boton-comenzar-contenedor">
             <a
-                class="boton-legal"
-                href="consentimiento.php"
+                class="boton-legal boton-comenzar"
+                href="comenzar.php"
             >
-                VOLVER
+                COMENZAR A JUGAR
             </a>
+        </div>
 
             <a
                 class="boton-legal"

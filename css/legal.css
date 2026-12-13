@@ -296,6 +296,19 @@ body{
     background:#03474b;
 }
 
+.boton-comenzar-contenedor {
+    flex: 0 0 100%;
+    display: flex;
+    justify-content: center;
+
+}
+
+.boton-comenzar {
+    min-height: 80px;
+    padding: 22px 52px;
+    font-size: 22px;
+}
+
 
 /* =====================================================
    RESPONSIVE

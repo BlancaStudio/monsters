@@ -57,7 +57,7 @@ unset($_SESSION['error_consentimiento']);
 
     <a
         class="boton-volver"
-        href="sobre.php"
+        href="comenzar.php"
     >
         ← VOLVER
     </a>
