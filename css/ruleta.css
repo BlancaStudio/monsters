@@ -164,10 +164,10 @@ body{
     position:absolute;
 
     top:25%;
-    left:.5%;
+    left: -3%;
 
-    width:40vw;
-    max-width:620px;
+    width:35vw;
+    max-width:540px;
 
     aspect-ratio:1 / 1;
 
@@ -189,7 +189,7 @@ body{
 .imagen-ruleta{
     position:absolute;
 
-    top:50%;
+    top: calc(50% - 20%);
     left:50%;
 
     width:100%;
