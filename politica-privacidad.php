@@ -91,7 +91,7 @@ $fechaActualizacion = '29 de julio de 2026';
                 <p class="aviso-pendiente">
 
                     <strong>Responsable:</strong>
-                    [NOMBRE COMPLETO DE AÍDA]
+                    Aida Fernández Salvans (Academicabs)
 
                     <br>
 
@@ -101,7 +101,7 @@ $fechaActualizacion = '29 de julio de 2026';
                     <br>
 
                     <strong>Domicilio profesional:</strong>
-                    [DIRECCIÓN PROFESIONAL]
+                    Calle Santiago el Verde 11, 4E, Madrid
 
                     <br>
 

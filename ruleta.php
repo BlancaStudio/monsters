@@ -61,18 +61,8 @@ $totalTurnos = 22;
 
 <main class="pagina-ruleta">
 
-    <!-- =================================================
-         FONDO
-    ================================================== -->
-
-    <img
-        class="fondo-ruleta"
-        src="assets/imagenes/ruleta/fondo-ruleta-nuevo.png?v=1000"
-        alt=""
-        draggable="false"
-    >
-
-
+ 
+  
     <!-- =================================================
          LETRERO SUPERIOR
     ================================================== -->

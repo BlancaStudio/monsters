@@ -105,7 +105,7 @@ $telefonoAnterior =
     >
 
     <title>
-        Identificación del paciente
+        Identificación del usuario
     </title>
 
     <link
@@ -136,7 +136,7 @@ $telefonoAnterior =
             </p>
 
             <h1>
-                Datos del paciente
+                Datos del participante
             </h1>
 
             <div class="separador">

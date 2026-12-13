@@ -42,15 +42,18 @@ $fechaActualizacion = '29 de julio de 2026';
                 INFORMACIÓN LEGAL
             </p>
 
-            <div class="titulo-legal-con-logo">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 18px; margin: 20px
+            auto 28px;">
 
-            <a href="comenzar.php" aria-label="Ir a comenzar a jugar">
-                <img src="assets/imagenes/inicio/logo-hojaazul.png" alt="">
-            </a>
+               <a href="comenzar.php" aria-label="Ir a comenzar a jugar">
+                    <img 
+                        src="assets/imagenes/inicio/logo-hojaazul.png"
+                        alt=""
+                        style="width: 70px; height: auto; display: block;"
+                    >
+                </a>
 
-            <h1>
-                Política de Cookies
-            </h1>
+            <h1 style="margin: 0;">Política de Cookies</h1>
 
             </div>
 

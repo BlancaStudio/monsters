@@ -18,21 +18,11 @@
 
 <main class="pantalla-instrucciones">
 
-    <img
-        class="fondo-instrucciones"
-        src="assets/imagenes/instrucciones/fondo-inicio-instrucciones.png"
-        alt=""
-    >
-
-    <img
-        class="logo-instrucciones"
-        src="assets/imagenes/instrucciones/logo-instrucciones.png"
-        alt=""
-    >
+  
 
     <img
         class="titulo-instrucciones"
-        src="assets/imagenes/instrucciones/letrero-instrucciones.png"
+        src="assets/imagenes/instrucciones/letrero-instrucciones-3.png"
         alt=""
     >
 

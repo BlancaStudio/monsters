@@ -103,7 +103,7 @@ unset($_SESSION['error_acceso']);
 
             <p class="introduccion">
                 Puedes participar de forma anónima o
-                identificarte voluntariamente como paciente.
+                identificarte voluntariamente.
             </p>
 
         </header>
@@ -173,7 +173,7 @@ unset($_SESSION['error_acceso']);
                     </div>
 
                     <h3>
-                        Paciente identificado
+                        Identifícate
                     </h3>
 
                     <p>
@@ -249,7 +249,7 @@ unset($_SESSION['error_acceso']);
                 >
 
                     <span class="titulo-boton">
-                        IDENTIFICARME COMO PACIENTE
+                        CONTINUAR CON IDENTIFICACIÓN
                     </span>
 
                     <span class="descripcion-boton">
